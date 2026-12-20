@@ -5,6 +5,16 @@ sidebar_position: 2
 
 Voici quelques définitions pour mieux comprendre le lexique de GRR.
 
+### Site
+Un site regroupe des domaines, par exemple selon leur localisation géographique. Les sites ne sont disponibles que si le mode multisite est activé (voir [Sites](../administration/structure/sites/index.md)).
+
+### Domaine
+Un domaine est un ensemble de ressources.
+Il permet de gérer des droits différents et/ou des affichages spécifiques selon les utilisateurs.
+
+### Domaine restreint
+Un domaine restreint est un domaine qui, par défaut, n'est pas accessible aux utilisateurs.
+
 ### Ressource
 Une ressource est un élément qui peut être réservé, par exemple :
 - une salle ;
@@ -13,27 +23,26 @@ Une ressource est un élément qui peut être réservé, par exemple :
 - une personne.
 
 ### Ressource restreinte
-Une ressource restreinte est une ressource dont l'accès est limité.  
-Par défaut, elle n'est pas accessible à tous les utilisateurs et nécessite des droits ou privilèges spécifiques pour pouvoir être consultée ou réservée.
+Une ressource restreinte est une ressource dont la réservation est limitée.
+Seuls les utilisateurs autorisés (voir [Ressources restreintes](../administration/droits-d-acces/ressources-restreintes/index.md)) peuvent la réserver.
 
-### Domaine
-Un domaine est un ensemble de ressources.  
-Il permet de gérer des droits différents et/ou des affichages spécifiques selon les utilisateurs.
-
-### Domaine restreint
-Un domaine restreint est un domaine qui, par défaut, n'est pas accessible aux utilisateurs.
+### Type de réservation
+Un type de réservation (cours, réunion, formation…) permet de distinguer les réservations par une couleur dans les plannings et dans les statistiques.
 
 ### Réservation
-Une réservation s'applique à une ou plusieurs ressources sur une période donnée.
+Une réservation s'applique à une ressource sur une période donnée. Une réservation périodique crée une série de réservations.
 
 ### Réservation modérée
 Une réservation modérée est une réservation qui nécessite l'approbation d'un gestionnaire avant d'être validée.
+
+### Demande de réservation
+Une demande de réservation est faite par le formulaire de demande de réservation. Elle n'apparaît pas dans le planning tant qu'un gestionnaire ne l'a pas validée.
 
 ### Propriétaire
 Le propriétaire d'une réservation est la personne qui crée la réservation.
 
 ### Bénéficiaire
-Le bénéficiaire est la personne pour qui la réservation est effectuée.  
+Le bénéficiaire est la personne pour qui la réservation est effectuée.
 Il peut être identique ou différent du propriétaire.
 
 ### Login / Identifiant
@@ -51,4 +60,10 @@ Le statut utilisateur définit le rôle global de l'utilisateur dans GRR :
 - Administrateur
 
 ### Privilèges utilisateur
-En complément de son statut, un utilisateur peut posséder des privilèges spécifiques sur certaines ressources, lui accordant des droits supplémentaires.
+En complément de son statut, un utilisateur peut posséder des privilèges sur certains sites, domaines ou ressources, qui lui accordent des droits supplémentaires.
+
+### Groupe
+Un groupe rassemble des utilisateurs. Les droits donnés à un groupe s'appliquent à tous ses membres.
+
+### Jeton (API)
+Un jeton permet à une application externe d'utiliser l'API REST de GRR au nom d'un utilisateur, avec ses droits.
