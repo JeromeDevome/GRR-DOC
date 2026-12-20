@@ -8,7 +8,7 @@ Requiert l'activation du module multi-site ( Configuration générale / Modules 
 
 Vous pouvez créer une hiérarchie de 3 niveaux : Sites => Domaines => Ressources
 
-![HierarchieSiteDomaineRessource](HierarchieSiteDomaineRessource.png "HierarchieSiteDomaineRessource")
+![HierarchieSiteDomaineRessource](/grr-doc-assets/sites/hierarchiesitedomaineressource.png "HierarchieSiteDomaineRessource")
 
 Cette fonctionnalité est souvent activée en cas de grand nombre de ressources et/ou répartie sur plusieurs lieux.
 
