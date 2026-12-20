@@ -38,6 +38,22 @@ Ne modifiez pas les fichiers du cœur de GRR pour une installation particulière
 * **Réglages :** lisez un paramètre de l'application avec `Settings::get("nom_du_parametre")`.
 * **Tables :** préfixez toujours le nom des tables avec la constante `TABLE_PREFIX` (`TABLE_PREFIX."_entry"`).
 
+### Préfixes des variables globales
+
+Les variables globales de GRR sont regroupées par familles, reconnaissables à leur préfixe :
+
+| Préfixe | Famille | Défini dans | Exemples |
+| :------ | :------ | :---------- | :------- |
+| `$gc_` | **Configuration** : options techniques de l'installation | `include/config.inc.php` | `$gc_upload_Module`, `$gc_modulesActifs`, `$gc_csrf_mode`, `$gc_TailleMaxDocResa` |
+| `$gm_` | **Informations de GRR** : version, version de la base, prérequis PHP / MySQL, liste des tables | `include/misc.inc.php` | `$gm_version_grr`, `$gm_version_bdd`, `$gm_php_mini`, `$gm_liste_tables` |
+| `$gx_` | **Clés secrètes** propres à l'installation | `personnalisation/connect.inc.php` | `$gx_cleSecrete` (chiffrement des mots de passe enregistrés dans la configuration : SMTP, LDAP...) |
+
+* **`$gc_`** : ne modifiez pas `include/config.inc.php`, il est remplacé à chaque mise à jour. Pour changer une valeur, redéfinissez la variable dans `personnalisation/configperso.inc.php` : ce fichier est chargé à la fin de `config.inc.php` et ses valeurs remplacent celles par défaut.
+* **`$gm_`** : valeurs fixées par chaque version de GRR, en lecture seule. Ne les redéfinissez jamais.
+* **`$gx_`** : ne quittent jamais le serveur et ne sont jamais enregistrées en base. Ne modifiez pas `$gx_cleSecrete` après avoir enregistré un mot de passe dans la configuration : il ne pourrait plus être déchiffré.
+
+Une nouvelle variable globale doit utiliser le préfixe de sa famille.
+
 ## 3 - Base de données
 
 Les accès à la base passent par les fonctions de `include/mysql.inc.php` :
