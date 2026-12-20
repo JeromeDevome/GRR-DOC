@@ -116,3 +116,5 @@ Pour activer cette fonctionnalité, définissez un mot de passe. Par exemple, si
 Choisissez un mot de passe complexe, avec lettres, chiffres et caractères spéciaux. Une case permet de **supprimer le mot de passe enregistré**, ce qui désactive la sauvegarde automatique.
 
 Les sauvegardes manuelles et la restauration se font dans [Nettoyage BDD](../nettoyage-bdd/index.md).
+
+Pour écrire une application qui utilise l'API (format des réponses, codes d'erreur, exemples), voir [Développement > API REST](../../../developpement/api-rest/index.md).

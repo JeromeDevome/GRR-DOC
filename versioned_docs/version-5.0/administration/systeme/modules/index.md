@@ -24,3 +24,5 @@ Nous ne pouvons pas garantir la compatibilité d'un module avec GRR, ni les cons
 :::
 
 Les modules sont installés dans le dossier `personnalisation/modules`. Un module peut ajouter ses propres pages dans le menu de l'administration.
+
+Pour écrire votre propre module, voir [Développement > Modules](../../../developpement/modules/index.md).
