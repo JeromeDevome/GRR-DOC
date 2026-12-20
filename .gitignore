@@ -22,7 +22,10 @@ yarn-error.log*
 /*
 !/.gitignore
 !/static/
-!/migration/
 !/i18n/
 !/docs/
 !/docs/**
+!/versioned_docs/
+!/versioned_docs/**
+!/versioned_sidebars/
+!/versions.json
