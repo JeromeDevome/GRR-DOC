@@ -1,5 +1,6 @@
 ---
 title: " Champs additionnels"
+sidebar_position: 10
 ---
 
 Vous avez la possibilité de définir, domaine par domaine, des champs additionnels de votre choix et qui apparaîtront dans les formulaires de saisie des réservations comme autant de champs supplémentaires facultatifs.

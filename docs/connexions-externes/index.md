@@ -1,5 +1,6 @@
 ---
 title: "Connexions externes"
+sidebar_position: 14
 ---
 
 Il est possible de connecter **GRR** avec une autre solution, pour permettre de gérer l'authentification.

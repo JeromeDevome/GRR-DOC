@@ -1,5 +1,6 @@
 ---
 title: "Calendrier hors réservation"
+sidebar_position: 7
 ---
 
 ### Les jours hors réservation

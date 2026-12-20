@@ -1,5 +1,6 @@
 ---
 title: "Définitions"
+sidebar_position: 2
 ---
 
 Voici quelques définitions pour mieux comprendre le lexique de GRR.

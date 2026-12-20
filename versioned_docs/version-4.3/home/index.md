@@ -1,5 +1,6 @@
 ---
 title: "Accueil"
+sidebar_position: 1
 ---
 
 # Documentation pour GRR 4.6!

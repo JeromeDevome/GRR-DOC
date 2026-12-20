@@ -1,5 +1,6 @@
 ---
 title: "Domaines et ressources"
+sidebar_position: 9
 ---
 
 **C'est l'une des parties les plus importante !**

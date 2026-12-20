@@ -1,5 +1,6 @@
 ---
 title: "Types de réservation"
+sidebar_position: 6
 ---
 
 Dans cette partie, sont précisés les différents types de réservation.

@@ -1,5 +1,6 @@
 ---
 title: "Sites"
+sidebar_position: 8
 ---
 
 :::warning
