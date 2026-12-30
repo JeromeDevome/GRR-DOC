@@ -13,6 +13,6 @@ School holiday days are highlighted on the day, week and month schedules. They c
 * be copied to the calendar of days [not available for booking](../hors-reservation/index.md);
 * be excluded from recurring bookings ("Excluding school holidays" option, to be enabled in [Reservations > Settings](../../reservations/reglages/index.md)).
 
-:::info Change in GRR 5
+:::info[Change in GRR 5]
 The built-in import of French school holidays (XML file and choice of zone) has been removed. A free [module](../../systeme/modules/index.md) lets you import the holidays with various options, from the French government's API.
 :::

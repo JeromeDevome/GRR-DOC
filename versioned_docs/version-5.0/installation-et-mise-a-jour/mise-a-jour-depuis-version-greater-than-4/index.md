@@ -34,7 +34,7 @@ Il est déconseillé d'utiliser les versions « Pre-release » sur un serveur en
 
 Vérifiez que votre serveur est compatible avec la dernière version de GRR : [2.1 Prérequis](../installation/index.md#21---serveur).
 
-:::warning Passage de la version 4 à la version 5
+:::warning[Passage de la version 4 à la version 5]
 * PHP **8.3** minimum est requis.
 * Le module Apache **`mod_rewrite`** doit être actif et les fichiers `.htaccess` pris en compte.
 * Le répertoire `var` doit être accessible en écriture.

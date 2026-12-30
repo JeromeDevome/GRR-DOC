@@ -34,7 +34,7 @@ Using "Pre-release" versions on a production server is not recommended.
 
 Check that your server is compatible with the latest version of GRR: [2.1 Prerequisites](../installation/index.md#21---server).
 
-:::warning Upgrading from version 4 to version 5
+:::warning[Upgrading from version 4 to version 5]
 * PHP **8.3** minimum is required.
 * The Apache **`mod_rewrite`** module must be active and the `.htaccess` files taken into account.
 * The `var` directory must be writable.
