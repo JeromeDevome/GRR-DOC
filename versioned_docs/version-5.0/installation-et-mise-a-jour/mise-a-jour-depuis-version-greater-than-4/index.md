@@ -44,6 +44,14 @@ Vérifiez que votre serveur est compatible avec la dernière version de GRR : [2
 * Les modules écrits pour GRR 4 doivent être vérifiés : leurs formulaires doivent envoyer le jeton CSRF, sinon ils sont refusés (voir [Développement > Modules](../../developpement/modules/index.md)).
 :::
 
+**Désactivez les modules externes avant la mise à jour**, dans l'administration de votre version actuelle (_Configuration générale > Modules_), et notez lesquels étaient actifs. Un module incompatible avec la nouvelle version peut bloquer toutes les pages de GRR, y compris la connexion. Les données des modules sont conservées.
+
+Retirez aussi temporairement ceux qui sont activés dans `personnalisation/configperso.inc.php` (`$modulesActifs`).
+
+:::note
+Si un module ajoute un contrôle à la connexion, comme une double authentification, ce contrôle ne s'applique plus tant que le module est désactivé.
+:::
+
 # 3 - Mise à jour
 
 ## 3.1 - Mise à jour des fichiers
@@ -145,4 +153,5 @@ Pour interdire cette possibilité, ajoutez `$gc_forcer_MAJ = 0;` dans `personnal
 * Consultez le [tableau de bord](../../administration/tableau-de-bord/index.md) : le widget « Anomalies » signale les points à corriger (clé secrète absente, dossier d'installation présent…).
 * Vérifiez l'[envoi des mails](../../administration/notifications/serveurs-de-mails/index.md) avec un mail de test.
 * Les fichiers joints aux réservations ne s'ouvrent plus par leur adresse directe : les anciens liens copiés dans un mail ou un document ne fonctionnent plus. Le téléchargement se fait depuis la fiche de la réservation.
+* Mettez à jour vos [modules](../../administration/systeme/modules/index.md), puis réactivez-les **un par un** en vérifiant que GRR fonctionne après chacun. Si un module bloque GRR, renommez son dossier dans `personnalisation/modules` : il ne sera plus chargé.
 * L'import des vacances scolaires françaises n'est plus intégré à GRR : il est proposé sous forme de [module](../../administration/systeme/modules/index.md).
