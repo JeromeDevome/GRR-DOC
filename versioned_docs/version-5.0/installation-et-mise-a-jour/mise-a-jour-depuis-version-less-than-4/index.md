@@ -56,6 +56,8 @@ Depuis la version GRR 4.0, il est déconseillé de modifier le fichier `config.i
 Si vous avez modifié le fichier `config.inc.php`, créez un fichier `configperso.inc.php` et reportez-y les paramètres propres à votre configuration, à partir de votre ancien fichier.
 Selon l'ancienneté de votre version, beaucoup de paramètres de l'ancien `config.inc.php` sont devenus obsolètes, car ils sont maintenant réglables dans l'interface de GRR.
 
+Les paramètres conservés ont changé de nom en version 5 : ils commencent tous par `$gc_`. Renommez-les comme indiqué à l'[étape 3.3 de la procédure depuis la version 4](../mise-a-jour-depuis-version-greater-than-4/index.md#33---variables-de-configpersoincphp-passage-en-version-5), sinon ils sont ignorés.
+
 ## 3.2 - Mise à jour des fichiers
 
 Supprimez du serveur l'ensemble des fichiers de GRR. _(Supprimez plutôt qu'écraser, pour ne pas laisser des fichiers inutiles pouvant comporter des failles.)_

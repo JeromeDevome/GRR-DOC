@@ -38,6 +38,7 @@ Vérifiez que votre serveur est compatible avec la dernière version de GRR : [2
 * PHP **8.3** minimum est requis.
 * Le module Apache **`mod_rewrite`** doit être actif et les fichiers `.htaccess` pris en compte.
 * Le répertoire `var` doit être accessible en écriture.
+* Les variables de `personnalisation/configperso.inc.php` ont changé de nom : elles [doivent être renommées](#33---variables-de-configpersoincphp-passage-en-version-5).
 * La mise à jour de la base demande un [code](#le-code-de-mise-à-jour).
 * L'authentification SSO par **Lasso** (SAML / Liberty) est supprimée : les installations concernées repassent à l'authentification locale. Avant la mise à jour, assurez-vous de disposer d'un compte administrateur local, puis utilisez l'[authentification HTTP](../../administration/authentification/configuration-sso/index.md).
 * Les modules écrits pour GRR 4 doivent être vérifiés : leurs formulaires doivent envoyer le jeton CSRF, sinon ils sont refusés (voir [Développement > Modules](../../developpement/modules/index.md)).
@@ -71,7 +72,31 @@ Ne réutilisez pas la valeur d'une autre installation ni une valeur d'exemple. U
 :::
 
 
-## 3.3 - Mise à jour de la base de données
+## 3.3 - Variables de configperso.inc.php (passage en version 5)
+
+Si vous n'avez pas de fichier `personnalisation/configperso.inc.php`, passez à l'étape suivante.
+
+En version 5, les options de configuration commencent par `$gc_`. Les anciens noms ne sont plus reconnus : renommez chaque variable de votre fichier.
+
+:::warning
+GRR n'affiche **aucun message** pour une variable restée à l'ancien nom : votre réglage est ignoré et la valeur par défaut s'applique. Vérifiez en particulier les options de sécurité, comme `$forcer_MAJ` ou `$upload_Module`.
+:::
+
+| Ancien nom | Règle | Exemples |
+| :--- | :--- | :--- |
+| Commence par `$gc` sans tiret bas | `$gc` devient `$gc_` | `$gcDossierImg` → `$gc_DossierImg`<br/>`$gcTailleMaxDocResa` → `$gc_TailleMaxDocResa` |
+| Commence par `$g` suivi d'une majuscule | `$g` devient `$gc_` | `$gRecherche_MAJ` → `$gc_Recherche_MAJ`<br/>`$gWarningBackup` → `$gc_WarningBackup`<br/>`$gMaxMail` → `$gc_MaxMail` |
+| Autres noms | Ajouter `gc_` après le `$` | `$forcer_MAJ` → `$gc_forcer_MAJ`<br/>`$upload_Module` → `$gc_upload_Module`<br/>`$modulesActifs` → `$gc_modulesActifs`<br/>`$sso_restrictions` → `$gc_sso_restrictions`<br/>`$menuAdminComplNiv1` → `$gc_menuAdminComplNiv1` |
+
+Respectez les majuscules et les minuscules. La liste complète des options se trouve dans `include/config.inc.php`, à consulter sans le modifier.
+
+* L'option `$motDePasseConfig` n'existe plus : supprimez-la.
+* Exception : `$correct_diff_time_local_serveur` garde son nom.
+* Ne renommez pas les variables de `connect.inc.php` (`$dbHost`, `$dbUser`, `$table_prefix`…).
+* Les modules et les développements personnels qui utilisent les anciens noms doivent aussi être adaptés : voir [les préfixes des variables globales](../../developpement/codification/index.md#préfixes-des-variables-globales).
+
+
+## 3.4 - Mise à jour de la base de données
 
 Accédez à votre GRR avec un navigateur : vous êtes redirigé vers la page de mise à jour. Si ce n'est pas le cas, ouvrez l'adresse http://www.monsite.fr/grr/installation/maj.php _(à adapter)_.
 
@@ -113,7 +138,7 @@ Certaines étapes recréent des tables et peuvent effacer des données : faites 
 Pour interdire cette possibilité, ajoutez `$gc_forcer_MAJ = 0;` dans `personnalisation/configperso.inc.php`.
 
 
-## 3.4 - Après la mise à jour
+## 3.5 - Après la mise à jour
 
 * Pour des raisons de sécurité, supprimez le dossier `installation` du serveur.
 * Le paramétrage a été réorganisé en version 5 : parcourez le nouveau menu d'administration, en particulier les pages de réglages de chaque thème (voir [Administration](../../administration/index.md)).
