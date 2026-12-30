@@ -21,7 +21,7 @@ Le tableau de bord est la page d'accueil de l'administration. Il présente l'act
 | Dernières connexions | Derniers utilisateurs connectés |
 | Derniers mails envoyés | Extrait du suivi des mails |
 | Actualités DEVOME | Actualités de GRR |
-| Informations | Version installée et dernière version disponible |
+| Informations | Version installée, dernière version disponible et modules à mettre à jour |
 | Raccourcis | Accès rapides aux pages courantes |
 
 ### Anomalies

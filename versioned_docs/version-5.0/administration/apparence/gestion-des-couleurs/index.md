@@ -25,5 +25,5 @@ Le thème choisi par l'utilisateur est prioritaire sur celui de l'administration
 Vous pouvez écrire votre propre code CSS, chargé après celui du logiciel.
 
 :::warning
-Votre saisie n'est pas contrôlée.
+Un code CSS erroné peut perturber l'affichage de GRR. Pour des raisons de sécurité, certaines instructions sont refusées : JavaScript, balises HTML, `@import`, `expression()`, `behavior` et adresses `data:`.
 :::

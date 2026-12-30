@@ -12,6 +12,7 @@ Un onglet par type de mail :
 
 | Modèle | Envoyé lors de… |
 | :--- | :--- |
+| En-tête et pied de mail | tous les mails : textes ajoutés au début et à la fin de chacun _(nouveauté GRR 5)_ |
 | Test | l'envoi d'un mail de test |
 | Création réservation | la création d'une réservation |
 | Modification réservation | la modification d'une réservation |
@@ -27,6 +28,35 @@ Un onglet par type de mail :
 
 :::note
 Nouveauté GRR 5 : un modèle vide est remplacé par celui de la langue principale (par exemple fr-fr pour fr-ca), ou à défaut par celui de la langue par défaut du site. Le bouton **Réinitialiser ce modèle** rétablit le texte par défaut.
+:::
+
+### En-tête et pied de mail
+
+Nouveauté GRR 5 : l'en-tête et le pied sont ajoutés à tous les mails envoyés par GRR. Ils n'ont pas de sujet et se modifient pour chaque langue.
+
+Variables utilisables : `%nomdusite%`, `%nometablissement%`, `%urlgrr%`, `%webmasteremail%` et `%liendesinscription%`. Par défaut, l'en-tête affiche le nom du site ; le pied affiche le nom du site, l'adresse de GRR et le lien de désinscription.
+
+:::note
+Contrairement aux autres modèles, un en-tête ou un pied vidé n'est pas remplacé par celui d'une autre langue : rien n'est ajouté aux mails. Seule exception, les variantes d'une langue (fr-ca, fr-be…) jamais renseignées suivent la langue principale.
+:::
+
+### Lien de désinscription
+
+Nouveauté GRR 5 : la variable `%liendesinscription%` affiche un lien qui permet au destinataire de ne plus recevoir les notifications, **sans se connecter**. Elle est placée dans le pied par défaut ; si vous la retirez, le lien n'est plus proposé.
+
+1. Le destinataire clique sur le lien reçu ;
+2. il confirme sa désinscription sur la page qui s'ouvre ;
+3. GRR active l'option **Désactiver l'envoi de mail à cet utilisateur** de sa fiche (de toutes les fiches, si plusieurs comptes ont cette adresse).
+
+Pour qu'il reçoive à nouveau les notifications, un administrateur doit décocher cette option dans la [fiche de l'utilisateur](../../utilisateurs/utilisateurs/index.md).
+
+Le lien s'affiche seulement :
+* dans les notifications de réservation et le rappel hebdomadaire. Les autres mails (mot de passe oublié, création ou demande de compte, demande de réservation…) sont envoyés même après une désinscription ;
+* si l'adresse du destinataire est celle d'un compte GRR (une personne extérieure n'a pas de lien) ;
+* si le paramètre « Adresse (URL) exacte de GRR » est renseigné.
+
+:::note
+Le lien étant personnel, une notification adressée à plusieurs personnes est envoyée séparément à chacune.
 :::
 
 ### Les variables
@@ -105,6 +135,8 @@ Elles insèrent des éléments dynamiques : des paramètres de l'administration 
 **urlgrr** : paramètre « Adresse (URL) exacte de GRR ».
 
 **webmasteremail** : paramètre « Adresse email du gestionnaire du site ».
+
+**liendesinscription** : lien de désinscription des notifications (voir [Lien de désinscription](#lien-de-désinscription)), sinon rien.
 
 #### d) Disponibilité des variables
 

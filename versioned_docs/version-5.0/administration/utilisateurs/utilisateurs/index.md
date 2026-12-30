@@ -56,6 +56,8 @@ Inconvénient : un statut unique par défaut (sauf correspondances SSO).
 
 **Envoyer à l'utilisateur un mail de création de compte** _(nouveauté GRR 5)_ : prévient l'utilisateur de la création de son compte. Le modèle du mail se personnalise dans [Personnalisation mails](../../notifications/personnalisation-mails/index.md) (« Création compte »).
 
+**Désactiver l'envoi de mail à cet utilisateur** : l'utilisateur ne reçoit plus les notifications de réservation ni le rappel hebdomadaire. Cette option est activée automatiquement lorsqu'il se désinscrit depuis un mail _(nouveauté GRR 5)_ ; décochez-la pour le réinscrire. Voir [Lien de désinscription](../../notifications/personnalisation-mails/index.md#lien-de-désinscription).
+
 **Groupes** : un utilisateur peut faire partie de plusieurs [groupes](../groupes/index.md).
 
 **Commentaire** : visible uniquement par les gestionnaires des utilisateurs et les administrateurs.

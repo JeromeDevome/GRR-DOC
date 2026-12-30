@@ -42,6 +42,6 @@ Réservés aux utilisateurs avertis :
 
 **Email de test** : envoie un mail de test pour vérifier la configuration.
 
-**Mettre les destinataires en copie cachée** lorsqu'un message est adressé à plusieurs personnes.
+**Mettre les destinataires en copie cachée** lorsqu'un message est adressé à plusieurs personnes. Les notifications contenant un [lien de désinscription](../personnalisation-mails/index.md#lien-de-désinscription) sont envoyées séparément à chaque destinataire.
 
 **Activer les logs sur les mails** : les mails envoyés par GRR sont alors visibles dans le [Suivi des mails](../suivi-des-mails/index.md).

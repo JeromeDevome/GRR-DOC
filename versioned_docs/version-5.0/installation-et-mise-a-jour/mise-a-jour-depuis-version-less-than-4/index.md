@@ -79,9 +79,10 @@ Les images devront être réimportées plus tard via l'administration.
 
 ## 3.3 - Mise à jour de la base de données
 
-En accédant à votre GRR avec un navigateur, l'installation ou la mise à jour vous est proposée. Sélectionnez `mise à jour` et vérifiez le résultat. Les erreurs non critiques peuvent être ignorées.
+Accédez à votre GRR avec un navigateur : vous êtes redirigé vers la page de mise à jour. Si ce n'est pas le cas, ouvrez l'adresse http://www.monsite.fr/grr/installation/maj.php _(à adapter)_.
 
-Si la proposition n'apparaît pas, accédez à l'adresse http://www.monsite.fr/grr/installation/maj.php _(à adapter)_.
+Saisissez le **code de mise à jour**, lancez la mise à jour et vérifiez le résultat. Les erreurs non critiques peuvent être ignorées.
+Le code est la valeur de `$gc_codeMaj` (`personnalisation/configperso.inc.php`) si elle est définie, sinon le mot de passe de la base de données : voir [Le code de mise à jour](../mise-a-jour-depuis-version-greater-than-4/index.md#le-code-de-mise-à-jour).
 
 La mise à jour est terminée.
 

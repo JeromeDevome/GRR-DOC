@@ -11,8 +11,11 @@ Choisissez l'environnement :
 * ne pas activer la prise en compte d'un SSO ;
 * environnement **CAS** (Central Authentication Service) ;
 * environnement **Lemonldap** ;
-* environnement **Lasso** (ID-FF 1.2 ou SAML 2.0) ;
 * **authentification HTTP**.
+
+:::note
+L'environnement **Lasso** (ID-FF 1.2 ou SAML 2.0) est supprimé en GRR 5. Pour SAML, utilisez l'authentification HTTP avec un module Apache comme `mod_auth_mellon`.
+:::
 
 Selon votre choix, les paramètres correspondants sont proposés. Pour chaque environnement, l'activation consiste à choisir le **statut par défaut des utilisateurs importés** (visiteur ou usager) à leur première connexion.
 

@@ -33,6 +33,16 @@ Le lien « Mot de passe oublié ? » de la page de connexion permet à un utilis
 
 Pour des raisons de sécurité, la page indique toujours qu'un mail a été envoyé, même si aucun compte ne correspond.
 
+### Se désinscrire des notifications par mail
+
+:::note
+Nouveauté GRR 5.
+:::
+
+Les notifications de réservation et le rappel hebdomadaire contiennent un lien « Se désinscrire des notifications par mail » (sauf si l'administrateur l'a retiré). Cliquez dessus puis confirmez : il n'est pas nécessaire de se connecter.
+
+Les mails liés à votre compte, comme la réinitialisation du mot de passe, continuent d'être envoyés. Pour recevoir à nouveau les notifications, contactez l'administrateur du site.
+
 ### Demande de création de compte
 
 Si l'administrateur l'a activée, la page de connexion propose un lien pour demander la création d'un compte. Le demandeur renseigne son nom, son prénom, son email, son téléphone, un commentaire et son mot de passe. Un gestionnaire des utilisateurs valide ou refuse ensuite la demande (voir [Demandes de compte](../../administration/utilisateurs/demandes-de-compte/index.md)).

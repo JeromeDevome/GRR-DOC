@@ -38,6 +38,9 @@ Vérifiez que votre serveur est compatible avec la dernière version de GRR : [2
 * PHP **8.3** minimum est requis.
 * Le module Apache **`mod_rewrite`** doit être actif et les fichiers `.htaccess` pris en compte.
 * Le répertoire `var` doit être accessible en écriture.
+* La mise à jour de la base demande un [code](#le-code-de-mise-à-jour).
+* L'authentification SSO par **Lasso** (SAML / Liberty) est supprimée : les installations concernées repassent à l'authentification locale. Avant la mise à jour, assurez-vous de disposer d'un compte administrateur local, puis utilisez l'[authentification HTTP](../../administration/authentification/configuration-sso/index.md).
+* Les modules écrits pour GRR 4 doivent être vérifiés : leurs formulaires doivent envoyer le jeton CSRF, sinon ils sont refusés (voir [Développement > Modules](../../developpement/modules/index.md)).
 :::
 
 # 3 - Mise à jour
@@ -70,11 +73,44 @@ Ne réutilisez pas la valeur d'une autre installation ni une valeur d'exemple. U
 
 ## 3.3 - Mise à jour de la base de données
 
-En accédant à votre GRR avec un navigateur, l'installation ou la mise à jour vous est proposée. Sélectionnez `mise à jour` et vérifiez le résultat. Les erreurs non critiques peuvent être ignorées.
+Accédez à votre GRR avec un navigateur : vous êtes redirigé vers la page de mise à jour. Si ce n'est pas le cas, ouvrez l'adresse http://www.monsite.fr/grr/installation/maj.php _(à adapter)_.
 
-Si la proposition n'apparaît pas, accédez à l'adresse http://www.monsite.fr/grr/installation/maj.php _(à adapter)_.
-
+Saisissez le **code de mise à jour**, lancez la mise à jour et vérifiez le résultat. Les erreurs non critiques peuvent être ignorées.
 La mise à jour est terminée.
+
+### Le code de mise à jour
+
+Nouveauté GRR 5 : la mise à jour de la base demande un code, pour qu'un visiteur ne puisse pas la lancer à votre place.
+
+| Situation | Code à saisir |
+| :--- | :--- |
+| `$gc_codeMaj` est défini dans `personnalisation/configperso.inc.php` | Cette valeur |
+| `$gc_codeMaj` n'est pas défini | Le mot de passe de la base de données (`$dbPass` dans `personnalisation/connect.inc.php`) |
+| Aucun des deux n'est défini | Aucun, mais la mise à jour n'est possible que depuis le serveur lui-même (`localhost`) |
+
+Pour choisir votre propre code, ajoutez cette ligne dans `personnalisation/configperso.inc.php` (créez le fichier s'il n'existe pas, en commençant par `<?php`) :
+
+```php
+$gc_codeMaj = "votre code";
+```
+
+:::tip
+Sans HTTPS, le code circule en clair sur le réseau. Un code dédié évite d'exposer le mot de passe de la base.
+:::
+
+:::warning
+Si GRR est derrière un proxy installé sur le même serveur et que le mot de passe de la base est vide, définissez `$gc_codeMaj` : tous les visiteurs pourraient sinon être considérés comme locaux.
+:::
+
+### Forcer une mise à jour
+
+Si une mise à jour s'est mal passée, elle peut être rejouée depuis une version plus ancienne, avec le lien « Forcer MaJ » de la page `maj.php` ou à l'adresse `installation/maj.php?forcemaj=<version de la base>`. Le code est alors **toujours** obligatoire, même depuis `localhost`.
+
+:::warning
+Certaines étapes recréent des tables et peuvent effacer des données : faites une sauvegarde avant de forcer une mise à jour.
+:::
+
+Pour interdire cette possibilité, ajoutez `$gc_forcer_MAJ = 0;` dans `personnalisation/configperso.inc.php`.
 
 
 ## 3.4 - Après la mise à jour
@@ -83,4 +119,5 @@ La mise à jour est terminée.
 * Le paramétrage a été réorganisé en version 5 : parcourez le nouveau menu d'administration, en particulier les pages de réglages de chaque thème (voir [Administration](../../administration/index.md)).
 * Consultez le [tableau de bord](../../administration/tableau-de-bord/index.md) : le widget « Anomalies » signale les points à corriger (clé secrète absente, dossier d'installation présent…).
 * Vérifiez l'[envoi des mails](../../administration/notifications/serveurs-de-mails/index.md) avec un mail de test.
+* Les fichiers joints aux réservations ne s'ouvrent plus par leur adresse directe : les anciens liens copiés dans un mail ou un document ne fonctionnent plus. Le téléchargement se fait depuis la fiche de la réservation.
 * L'import des vacances scolaires françaises n'est plus intégré à GRR : il est proposé sous forme de [module](../../administration/systeme/modules/index.md).

@@ -32,10 +32,11 @@ GRR fonctionne sur un serveur web avec PHP et MySQL. Nous ne détaillerons pas l
 |                      | SQL     | 5.4 à 8.4        |
 | `>= 4.5 et <= 4.6`   | PHP     | 8.1.0 à 8.3      |
 |                      | SQL     | 5.4 à 8.4        |
-| `>= 5.0`             | PHP     | 8.3.0 à 8.5      |
+| `>= 5.0`             | PHP     | 8.3.0 à 8.6      |
 |                      | SQL     | 5.4 à 9.6        |
 
 **Les modules PHP suivants sont obligatoires pour le bon fonctionnement de GRR :**
+* php-dom (souvent fourni avec php-xml)
 * php-fileinfo
 * php-gd
 * php-intl
@@ -57,7 +58,11 @@ Le dossier `public/` ne doit pas encore être utilisé comme racine (document ro
 
 Un navigateur web récent autorisant les cookies et JavaScript.
 
+**Autre serveur web (Nginx…) :** le fichier `.htaccess` est ignoré. Reproduisez ses règles dans la configuration du serveur : la réécriture des pages vers `public/index.php`, et surtout les **interdictions d'accès** aux fichiers internes et aux fichiers joints aux réservations (`personnalisation/docresa`).
+
 # 3 - Installation
+
+GRR peut aussi être installé [avec Docker](../installation-docker/index.md).
 
 ## 3.1 - Transfert des fichiers
 
@@ -71,6 +76,10 @@ Les droits d'écriture doivent être attribués :
 * au répertoire `personnalisation` ;
 * au répertoire `temp` ;
 * au répertoire `var` (cache de Symfony et des traductions).
+
+:::warning
+Tant que l'installation n'est pas terminée, l'assistant est ouvert à tous les visiteurs. Terminez-la avant de rendre le site accessible de l'extérieur.
+:::
 
 ## 3.2 - Création de la base
 
@@ -94,6 +103,10 @@ Une fois les fichiers en place sur le serveur, ouvrez un navigateur à l'adresse
 L'assistant enregistre les paramètres de connexion dans le fichier `personnalisation/connect.inc.php`. Il y génère aussi deux clés propres à chaque installation :
 * `$appSecret` : la clé secrète de l'application, nécessaire aux pages servies par Symfony ;
 * `$gx_cleSecrete` : la clé de chiffrement des mots de passe de configuration (serveur SMTP, annuaire LDAP).
+
+:::warning
+Dès que `connect.inc.php` est renseigné, l'assistant n'est plus accessible, même si la base de données est en panne. Pour recommencer une installation, supprimez d'abord ce fichier du serveur.
+:::
 
 :::warning
 Conservez le fichier `connect.inc.php` dans vos sauvegardes et ne modifiez pas `$gx_cleSecrete` : sans elle, les mots de passe chiffrés ne peuvent plus être relus et doivent être ressaisis.
@@ -144,7 +157,7 @@ Commencez ensuite par :
 * la création de vos [domaines et ressources](../../administration/structure/index.md).
 
 :::warning
-Il est conseillé de supprimer le dossier `installation`.
+Il est conseillé de supprimer le dossier `installation`. Il est fourni de nouveau avec chaque version, pour la mise à jour de la base.
 :::
 
 :::warning

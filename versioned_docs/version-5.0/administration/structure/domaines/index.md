@@ -84,7 +84,7 @@ Nouveauté GRR 5 : ces réglages se font désormais par domaine (ils étaient au
 * facultatif ;
 * obligatoire.
 
-**Fichier joint** : autorise l'ajout de fichiers aux réservations du domaine. Choisissez qui peut **consulter** les fichiers et qui peut les **téléverser** (du simple visiteur connecté jusqu'à l'administrateur général).
+**Fichier joint** : autorise l'ajout de fichiers aux réservations du domaine. Choisissez qui peut **consulter** les fichiers et qui peut les **téléverser** (du simple visiteur connecté jusqu'à l'administrateur général). Le droit de téléverser est aussi exigé pour supprimer un fichier.
 
 #### Fonctionnalités avancées
 

@@ -44,7 +44,7 @@ Les variables globales de GRR sont regroupées par familles, reconnaissables à 
 
 | Préfixe | Famille | Défini dans | Exemples |
 | :------ | :------ | :---------- | :------- |
-| `$gc_` | **Configuration** : options techniques de l'installation | `include/config.inc.php` | `$gc_upload_Module`, `$gc_modulesActifs`, `$gc_csrf_mode`, `$gc_TailleMaxDocResa` |
+| `$gc_` | **Configuration** : options techniques de l'installation | `include/config.inc.php` | `$gc_upload_Module`, `$gc_modulesActifs`, `$gc_csrf_mode`, `$gc_codeMaj`, `$gc_TailleMaxDocResa` |
 | `$gm_` | **Informations de GRR** : version, version de la base, prérequis PHP / MySQL, liste des tables | `include/misc.inc.php` | `$gm_version_grr`, `$gm_version_bdd`, `$gm_php_mini`, `$gm_liste_tables` |
 | `$gx_` | **Clés secrètes** propres à l'installation | `personnalisation/connect.inc.php` | `$gx_cleSecrete` (chiffrement des mots de passe enregistrés dans la configuration : SMTP, LDAP...) |
 
@@ -77,6 +77,7 @@ $res = grr_sql_query($sql, "ss", [$login, 'actif']);
 
 * **Données reçues :** récupérez les variables avec `SecuChaine::GetFormVarSecure($nom, 'int')` ou `SecuChaine::GetFormVarSecure($nom, 'string')`. Le type `string` encode le texte avec `htmlspecialchars()` (`SecuChaine::CleanInput()`) : la base contient donc du texte déjà encodé. Pour réafficher une valeur dans un champ de formulaire, utilisez `SecuChaine::DecodeInput()`.
 * **Formulaires :** les formulaires sont envoyés en POST et protégés par un jeton CSRF. Dans un gabarit Twig, ajoutez `{{ csrf_champ() }}` dans le formulaire (ou `csrf_jeton()` pour un appel AJAX).
+* **Actions par un lien (GET) :** le lien porte le jeton (`?csrf_jeton=...`). Le contrôle se déclenche à la première écriture en base : si l'action modifie ou efface un **fichier** avant, appelez d'abord `SecuCsrf::ControlerEcriture('UPDATE '.TABLE_PREFIX.'_setting');`, sinon le fichier serait modifié même sans jeton valide.
 * **Droits :** en tête de contrôleur d'administration, vérifiez le niveau de l'utilisateur avec `SecuAccess::CheckAccess($niveau, $back)` (6 = administrateur général). D'autres fonctions de la classe `SecuAccess` vérifient les droits sur un domaine ou une ressource (`UserArea`, `UserResource`, `IsAllowedToModifyResa`...).
 * **Affichage :** Twig échappe automatiquement ce qu'il affiche.
   * Pas de `|raw` par défaut. Pour garder les retours à la ligne : `{{ texte|nl2br }}`.

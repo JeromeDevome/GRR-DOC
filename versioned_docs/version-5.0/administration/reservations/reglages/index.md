@@ -44,7 +44,7 @@ Pour les gestionnaires d'une ressource :
 * **Autoriser la périodicité dans les réservations** : répétition journalière, hebdomadaire, mensuelle…
   * **Option « Hors jours fériés »** _(nouveauté GRR 5)_ : propose de ne pas créer de réservation les [jours fériés](../../calendriers/jours-feries/index.md) ;
   * **Option « Hors vacances scolaires »** _(nouveauté GRR 5)_ : propose de ne pas créer de réservation pendant les [vacances](../../calendriers/vacances/index.md).
-* **Afficher la gestion des salles par courrier** : permet de générer un PDF en forme de courrier, avec les coordonnées du destinataire et les informations de la réservation. Ce PDF n'est pas modifiable dans l'administration.
+* **Afficher la gestion des salles par courrier** : permet de générer un PDF en forme de courrier, avec les coordonnées du destinataire et les informations de la réservation. Le logo et le nom de l'établissement y figurent. Ce PDF n'est pas modifiable dans l'administration.
 * **Échanger deux réservations** : permet, sous certaines conditions, l'échange de deux réservations.
 * **Glisser-déposer les réservations** _(nouveauté GRR 5)_ : déplacement, étirement et, avec l'option précédente, échange des réservations dans les plannings. Voir [Glisser-déposer](../../../utilisation/glisser-deposer/index.md).
 * **Jours cycle** : active le module [Jours cycle](../../calendriers/jours-cycle/index.md).
@@ -96,6 +96,7 @@ Pour chaque statut, choisissez ce qui est affiché dans la case des réservation
 |                        | Non connecté | Visiteur | Usager | Gestionnaire de ressource | Administrateur |
 |:-----------------------|:------------:|:--------:|:------:|:-------------------------:|:--------------:|
 | Bénéficiaire           | N/A/I | N/A/I | N/A/I | N/A/I | N/A/I |
+| Créateur _(nouveauté GRR 5)_ | N/A/I | N/A/I | N/A/I | N/A/I | N/A/I |
 | Horaires               | N/A/I | N/A/I | A/I   | A/I   | A/I   |
 | Brève description      | N/A/I | N/A/I | N/A/I | N/A/I | N/A/I |
 | Description complète   | N/A/I | N/A/I | N/A/I | N/A/I | N/A/I |

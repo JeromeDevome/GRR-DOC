@@ -19,6 +19,8 @@ Faites des sauvegardes régulières, surtout avant une mise à jour ou une modif
 
 **Lancer une sauvegarde** crée un fichier de sauvegarde complet de la base, qui permet si nécessaire de la restaurer.
 
+Les tables des modules sont incluses, à condition que le module respecte le [nommage des tables](../../../developpement/modules/index.md#nommage-des-tables) (`_y_` pour les modules DEVOME, `_x_` pour les autres). Les fichiers des modules, dans `personnalisation/modules`, sont à sauvegarder séparément.
+
 Le contenu de certaines tables non essentielles n'est pas sauvegardé, pour ne pas alourdir le fichier (logs de connexion, d'envoi de mails…).
 
 :::warning

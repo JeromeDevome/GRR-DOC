@@ -17,4 +17,12 @@ Par ailleurs, lorsqu'un utilisateur réserve une ressource, modifie ou supprime 
 
 Cette page est accessible aux administrateurs de domaine pour les ressources de leurs domaines.
 
+### Désinscription
+
+Nouveauté GRR 5 : les notifications contiennent un lien permettant à l'utilisateur de ne plus les recevoir, sans se connecter (voir [Lien de désinscription](../personnalisation-mails/index.md#lien-de-désinscription)). Un utilisateur désinscrit reste dans la liste ci-dessus, mais ne reçoit plus de mail.
+
+:::warning
+Un gestionnaire ou un administrateur désinscrit ne reçoit plus les demandes de modération.
+:::
+
 Les textes des mails se modifient dans [Personnalisation mails](../personnalisation-mails/index.md).

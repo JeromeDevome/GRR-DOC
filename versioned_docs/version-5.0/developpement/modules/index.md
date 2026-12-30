@@ -45,6 +45,35 @@ $module_version_grr_max = "5.9.9";
 * `$module_version_grr_mini` et `$module_version_grr_max` indiquent les versions de GRR compatibles.
 * `$module_administrable = false;` (facultatif) : le module ne peut pas être installé ni activé depuis l'interface. Il est alors activé par l'hébergeur dans `personnalisation/configperso.inc.php` (voir plus bas).
 
+#### Annoncer les mises à jour du module
+
+GRR peut signaler aux administrateurs qu'une nouvelle version du module est disponible. Indiquez dans `infos.php` l'adresse, obligatoirement en `https`, d'un fichier JSON :
+
+```php
+$module_url_maj = "https://www.monsite.fr/monmodule/maj.json";
+```
+
+```json
+{
+  "ref": "auteur__mon_module",
+  "versions": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-30",
+      "grr_mini": "5.0.0",
+      "grr_max": "5.9.9",
+      "url": "https://www.monsite.fr/monmodule/1.2.0",
+      "notes": "Correction de l'affichage"
+    }
+  ]
+}
+```
+
+* `ref` doit être égal à `$module_ref`.
+* `versions` et, pour chaque version, `version` sont obligatoires ; les autres champs sont facultatifs. `url` doit aussi être en `https`.
+* GRR retient la version la plus récente compatible avec la version de GRR installée.
+* Sans `$module_url_maj`, GRR interroge son serveur officiel, qui ne répond que pour les modules qu'il connaît.
+
 ### installation.php
 
 Le fichier déclare une classe `Module` avec deux méthodes statiques. `Installation()` doit au minimum enregistrer le module dans la table `_modulesext`, à l'état inactif :
@@ -82,8 +111,10 @@ Les tables créées par un module portent un préfixe réservé, après `TABLE_P
 
 Ainsi, ni une nouvelle version de GRR ni un module DEVOME ne créera jamais une table portant le même nom que les vôtres : vos données ne peuvent pas être écrasées.
 
+Ce préfixe sert aussi à la sauvegarde : le fichier créé par GRR contient automatiquement la structure et les données de toutes les tables en `_y_` et `_x_`, même si le module est désactivé.
+
 :::warning
-Si vous écrivez un module, utilisez toujours le préfixe `_x_`, suivi d'un nom propre à votre module.
+Si vous écrivez un module, utilisez toujours le préfixe `_x_`, suivi d'un nom propre à votre module. Une table nommée autrement **n'est pas incluse dans la sauvegarde** de GRR : ses données seraient perdues lors d'une restauration sur un autre serveur.
 :::
 
 ### controleur.php

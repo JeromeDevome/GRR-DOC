@@ -19,9 +19,10 @@ Il s'agit d'une adaptation d'une application PHP/SQL sous licence GPL : MRBS (ht
 
 **Socle technique**
 * Passage progressif au framework **Symfony** : les plannings, la réservation, le compte utilisateur et les rapports sont désormais servis par Symfony.
-* PHP 8.3 minimum. Le module Apache `mod_rewrite` est nécessaire.
+* PHP 8.3 minimum, compatible jusqu'à PHP 8.6. Le module Apache `mod_rewrite` est nécessaire.
 * Toutes les requêtes SQL passent en mode préparé et tous les formulaires sont protégés contre les attaques CSRF.
 * Les mots de passe de configuration (serveur SMTP, annuaire LDAP) sont chiffrés dans la base.
+* [Installation avec Docker](../installation-et-mise-a-jour/installation-docker/index.md), en plus de l'installation classique.
 * 12 langues : français (et ses variantes belge, canadienne, suisse et luxembourgeoise), anglais, allemand, espagnol, italien, portugais, grec, polonais, néerlandais, danois, finnois et suédois.
 
 **Administration**
@@ -32,6 +33,7 @@ Il s'agit d'une adaptation d'une application PHP/SQL sous licence GPL : MRBS (ht
 * [Import](../administration/reservations/importer/index.md) unifié : réservations, utilisateurs, groupes et types de réservation, avec association des colonnes et contrôle avant import.
 * Les [groupes](../administration/utilisateurs/groupes/index.md) peuvent recevoir des droits (sites, domaines, ressources) transmis à leurs membres.
 * Choix du fuseau horaire dans l'administration.
+* Recherche des mises à jour des [modules](../administration/systeme/modules/index.md).
 
 **Réservations et plannings**
 * [Glisser-déposer](../utilisation/glisser-deposer/index.md) des réservations : déplacement, étirement du début ou de la fin, échange de deux réservations.
@@ -39,11 +41,14 @@ Il s'agit d'une adaptation d'une application PHP/SQL sous licence GPL : MRBS (ht
 * Périodicité : options « Hors jours fériés » et « Hors vacances scolaires », durée maximale d'une périodicité par domaine.
 * [Demandes de réservation](../utilisation/demandes-de-reservation/index.md) enregistrées dans GRR et validées par un gestionnaire.
 * Couleur propre à une ressource, plusieurs images par ressource, réservations confidentielles.
-* Légende des icônes sur les plannings.
+* Légende des icônes et affichage du créateur de la réservation sur les plannings.
+* Tri et filtres dans la liste des réservations à modérer.
 
 **Comptes et sécurité**
 * [Réinitialisation du mot de passe](../utilisation/mon-compte/index.md) par l'utilisateur depuis la page de connexion.
 * Règles de complexité des mots de passe, blocage après plusieurs échecs de connexion.
+* [Code de mise à jour](../installation-et-mise-a-jour/mise-a-jour-depuis-version-greater-than-4/index.md#le-code-de-mise-à-jour) demandé avant de mettre à jour la base de données.
+* [Fichiers joints](../utilisation/reservations/index.md#fichiers-joints) aux réservations accessibles uniquement aux personnes autorisées.
 * Téléphones mobile et fixe dans la fiche utilisateur, mail de création de compte.
 * [API REST](../administration/systeme/application-interne/index.md) pour les applications externes.
 * Installation de GRR comme [application](../utilisation/application/index.md) (PWA) sur ordinateur ou mobile.
