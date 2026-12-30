@@ -1,43 +1,49 @@
 ---
-title: "Fonctionnalités et droits associés"
+title: "Features and associated rights"
+sidebar_position: 3
 ---
 
-### Les privilèges
+### Privileges
 
-    S: L'utilisateur administre un site
-    A: L'utilisateur administre un domaine
-    R: L'utilisateur à accès à un domaine restreint
-    G: L'utilisateur administre une ressource
-    U: L'utilisateur gère les utilisateurs
-    E: L'utilisateur reçoit des mails automatiques
-    
+A user's privileges appear in the list of users (_Administration > Users > Users_) as letters:
 
-### Table des fonctionnalités selon statut et rôles
+    S: the user administers a site
+    A: the user administers an area
+    R: the user has access to a restricted area
+    G: the user manages a resource
+    U: the user manages users
+    E: the user receives automated emails
 
-|Fonctionnalités|Administrateurs|Administrateur restreint de sites _(module "multi-sites" activé)_|Administrateur restreint de domaines|Gestionnaires de ressources|Gestionnaires d'utilisateurs|Usagers|Visiteurs|
+A privilege can be given directly to the user or inherited from a [group](../../administration/utilisateurs/groupes/index.md) they belong to.
+
+### Table of features by status and role
+
+|Features|Administrators|Restricted site administrators _(multisite mode)_|Restricted area administrators|Resource managers|User managers|Users|Visitors|
 |--- |:---: |:---: |:---: |:---: |:---: |:---: |:---: |
-|Paramétrage général, suivi des connexions, calendrier des jours fériés ...|X| | | | | | |
-|Actions sur la base de données (restauration, sauvegarde, mise à jour)|X| | | | | | |
-|Création, modification, suppression des utilisateurs|X| | | |X| | |
-|Création, modification, suppression des types de réservation..|X| | | | | | |
-|Création, modification, suppression des domaines, des utilisateurs.|X|X (6)| | | | | |
-|Activation/désactivation d'un type de ressource|X|X (6)|X (4)| | | | |
-|Création, modification, suppression des ressources.|X|X (6)|X (4)| | | | |
-|Gestion des droits (mail automatique, accès aux domaines restreints, désignation des gestionnaires).|X|X (6)|X (4)| | | | |
-|Création, modification, suppression des champs additionnels|X|X (6)|X (4)| | | | |
-|Configuration des ressourcesModération des réservations d'une ressource|X|X (6)|X (4)|X (1)| | | |
-|Signaler qu'une réservation est en cours d'utilisation|X|X (6)|X (4)|X (1)| | | |
-|Rendre temporairement indisponible une ressource|X|X (6)|X (4)|X (1)| | | |
-|Création des réservations|X|X|X|X|X|X| |
-|Modification, suppression des réservations|X|X|X (4)|X (2)|X (3)|X (3)| |
-|Gérer son compte|X|X|X|X|X|X| |
-|Visualisation des réservations|X|X|X|X|X|X|X|
-|Utilisation de l'outil  "Recherche - Rapports - Statistiques"|X|X|X (5)|X (5)|X (5)|X (5)|X (5)|
+|General settings, calendars, notifications, appearance, authentication, system|X| | | | | | |
+|Actions on the database (backup, restore, cleanup)|X| | | | | | |
+|Creating, modifying and deleting users and groups|X| | | |X| | |
+|Creating, modifying and deleting booking types|X| | | | | | |
+|Creating, modifying and deleting areas|X|X (6)| | | | | |
+|Enabling/disabling a booking type for an area|X|X (6)|X (4)| | | | |
+|Creating, modifying and deleting resources|X|X (6)|X (4)| | | | |
+|Managing rights (automated emails, access to restricted areas, appointing managers)|X|X (6)|X (4)| | | | |
+|Creating, modifying and deleting additional fields|X|X (6)|X (4)| | | | |
+|Bulk bookings, deletion by date|X|X (6)|X (4)| | | | |
+|Moderating bookings and approving booking requests|X|X (6)|X (4)|X (1)| | | |
+|Marking a booking as currently in use|X|X (6)|X (4)|X (1)| | | |
+|Making a resource temporarily unavailable|X|X (6)|X (4)|X (1)| | | |
+|Creating bookings|X|X|X|X|X|X| |
+|Modifying and deleting bookings|X|X|X (4)|X (2)|X (3)|X (3)| |
+|Managing one's own account|X|X|X|X|X|X|X (5)|
+|Viewing bookings|X|X|X|X|X|X|X|
+|Using the "Research - Reports - Statistics" tool|X|X|X (5)|X (5)|X (5)|X (5)|X (5)|
 
-    (1) uniquement les ressources gérées par lui-même.
-    (2) uniquement ses propres réservations ou bien les réservations sur des ressources gérées par lui-même.
-    (3) uniquement ses propres réservations et sur des ressources disponibles.
-    (4) uniquement pour les domaines dont il a la charge.
-    (5) selon le paramétrage dans la configuration générale.
-    (6) uniquement pour les sites dont il a la charge.
+    (1) only the resources they manage.
+    (2) only their own bookings or bookings on resources they manage.
+    (3) only their own bookings and on available resources.
+    (4) only for the areas they are in charge of.
+    (5) depending on the settings.
+    (6) only for the sites they are in charge of.
 
+To check who has rights on an area or a resource, administrators have a rights view in the schedules (area administrators, managers, users notified by email, authorised users).

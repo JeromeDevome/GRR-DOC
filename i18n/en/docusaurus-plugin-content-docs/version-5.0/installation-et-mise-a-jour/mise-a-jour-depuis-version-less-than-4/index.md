@@ -1,95 +1,98 @@
 ---
-title: "Mise à jour - Depuis version < 4"
+title: "Update - From version < 4"
+sidebar_position: 3
 ---
 
 :::note
-La mise à jour ne s'applique pas à l'offre MyGRR, l'ensemble de la prestation est comprise dans l'offre
+The update does not apply to the MyGRR offer: the whole service is included in the offer.
 :::
 
 
-# 1 - Préambule
+# 1 - Introduction
 
-Cette page vous explique comment procédé à une mise à jour à partir d'une version 1.X.X, 2.X.X ou 3.X.X de GRR vers la dernière version de GRR.
-Si vous êtes déjà en version 4, veuillez suivre la procédure simplifié  [Mise à jour - Depuis version >= 4](http://devome.com/GRR/DOC/installation-et-mise-a-jour/mise-a-jour-depuis-version-greater-than-4)
+This page explains how to update GRR from a 1.X.X, 2.X.X or 3.X.X version to the latest version.
+If you already have version 4, follow the simplified procedure [Update - From version >= 4](../mise-a-jour-depuis-version-greater-than-4/index.md).
 
-Il est fortement conseillé de vérifier et de mettre à jour son GRR régulièrement. Les mises à jour peuvent comporter des nouveautés, des corrections, des patchs de sécurité, et malheureusement des bogues.
+It is strongly recommended to update GRR regularly. Updates may include new features, fixes, security patches and, unfortunately, bugs.
 
-Vous pouvez faire des sauts de versions, il n'est pas nécessaire de mettre à jour votre GRR vers les versions que vous avez manqué. Une fois la base de données à jour, il est déconseillé de rétrograder de version.
+You can skip versions: there is no need to install the intermediate versions. Once the database has been updated, going back to an earlier version is not recommended.
 
-Dans tout les cas ni les développeurs, ni DEVOME n'est responsable des dysfonctionnement et des dommages que cela peut occasionner.
-
-
+In any case, neither the developers nor DEVOME are responsible for any malfunction or damage that may result.
 
 :::warning
-Avant de commencer procéder par une sauvegarde complète de vos fichiers et de la base SQL
+Before starting, make a full backup of your files and of the SQL database.
 :::
 
 
-# 2 - Prérequis
+# 2 - Prerequisites
 
-Pour obtenir la dernière version de GRR, veuillez télécharger l'archive sur GitHub  [https://github.com/JeromeDevome/GRR/releases](https://github.com/JeromeDevome/GRR/releases)
+Download the latest version of GRR from GitHub: [https://github.com/JeromeDevome/GRR/releases](https://github.com/JeromeDevome/GRR/releases)
 
 :::warning
-Il est déconseillé d'utiliser les version en "Pre-release" pour un serveur en production
+Using "Pre-release" versions on a production server is not recommended.
 :::
 
+Check that your server is compatible with the latest version of GRR: [2.1 Prerequisites](../installation/index.md#21---server) (PHP 8.3 minimum, Apache `mod_rewrite` module).
 
-Veuillez aussi vérifier que votre serveur est compatible avec la dernière version de GRR [2.1 Prérequis](http://devome.com/GRR/DOC/installation-et-mise-a-jour/installation#2-1-serveur)
+# 3 - Update
 
-# 3 - Mise à jour des fichiers
-
-## 3.1 - Récupération des fichiers personnalisés
+## 3.1 - Retrieving the customised files
 
 :::note
-Depuis la version GRR1.7, tous les fichiers portant l’extension ".inc" ont été renommés avec l’extension ".inc.php".
+Since GRR 1.7, all files with the ".inc" extension have been renamed with the ".inc.php" extension.
 :::
 
-Récupérer sur votre votre serveur les fichiers ci dessous dans le dossier `include` :
+Retrieve the following files from the `include` folder on your server:
 * connect.inc.php
 * config.inc.php
-* config_ldap.inc.php ( Si vous avez configuré la connexion LDAP )
+* config_ldap.inc.php (if you have configured the LDAP connection)
 
-Ainsi que la totalité du dossier `images`
+As well as the entire `images` folder.
 
 :::warning
-Depuis la version GRR 4.0, il est déconseillé de modifier le fichier `config.inc.php` , il sera préférable de créer un fichier `configperso.inc.php` pour ne pas perdre les modifications à chaque mise à jour.
+Since GRR 4.0, modifying the `config.inc.php` file is not recommended: create a `configperso.inc.php` file instead, so as not to lose your changes at each update.
 :::
 
-Si vous avez effectué des modifications dans le fichier `config.inc.php` ; créé un fichier `configperso.inc.php` et servez-vous de votre ancien fichier `config.inc.php` pour y remettre les bons paramètres, propres à votre configuration. Enregistrez le fichier `configperso.inc.php`.
-Remarques : Selon l’ancienneté de votre version actuelle de GRR, un grand nombre de paramètres présents dans votre ancien fichier config.inc.php sont devenus obsolètes dans la nouvelle version car ils sont directement accessibles par l’interface de GRR.
+If you modified the `config.inc.php` file, create a `configperso.inc.php` file and copy into it the settings specific to your configuration, from your old file.
+Depending on how old your version is, many settings of the old `config.inc.php` have become obsolete, because they can now be set in the GRR interface.
 
-## 3.2 - Mise à jour des fichiers
+The settings that remain have new names in version 5: they all start with `$gc_`. Rename them as described in [step 3.3 of the procedure from version 4](../mise-a-jour-depuis-version-greater-than-4/index.md#33---variables-in-configpersoincphp-upgrading-to-version-5), otherwise they are ignored.
 
-Supprimer du serveur, l'ensemble des fichiers de GRR. _(Supprimer et n'écraser pas pour ne pas laisser des fichiers inutile pouvant comporter des failles)_
-Transférer sur votre serveur les fichiers précédemment téléchargé à l'étape 2.
+## 3.2 - Updating the files
 
-Réinjecté les fichiers suivant dans le dossier `personnalisation` :
+Delete all the GRR files from the server. _(Delete rather than overwrite, so as not to leave unused files that may contain vulnerabilities.)_
+Transfer the files downloaded in step 2 to your server, not forgetting the `.htaccess` file at the root.
+
+Put the following files back in the `personnalisation` folder:
 * connect.inc.php
-* config.inc.php
-* config_ldap.inc.php ( Si vous avez configuré la connexion LDAP )
-* configperso.php ( Si vous avez des modifications )
+* config_ldap.inc.php (if you have configured the LDAP connection)
+* configperso.inc.php (if you have changes)
 
 :::warning
-Attention : Si votre fichier est antérieur à la version 1.9.7 il doit être renommé en « connect.inc.php » au lieu de « conntect.inc »
+If your file dates from before version 1.9.7, it must be renamed "connect.inc.php" instead of "connect.inc".
 :::
+
+Then add the application's secret key to `connect.inc.php`, as described in step 3.2 of [the procedure from version 4](../mise-a-jour-depuis-version-greater-than-4/index.md).
 
 :::note
-Les images devront être réimporté plus tard via l'administration.
+The images will have to be imported again later through the administration.
 :::
 
 
-## 3.2 - Mise à jour de la base de données
+## 3.3 - Updating the database
 
-En accédant via un navigateur à votre GRR, on vous proposera l'installation ou la mise à jour. Sélectionner `mise à jour`, et vérifier le résultat de la mise à jour. Les erreurs non critiques peuvent être ignoré.
+Open your GRR in a browser: you are redirected to the update page. If not, open the address http://www.mysite.com/grr/installation/maj.php _(to be adapted)_.
 
-Si vous n'avez pas la proposition ci-dessous : veuillez accéder à http://www.monsite/grr/installation/maj.php _(à adapter !)_
+Enter the **update code**, start the update and check the result. Non-critical errors can be ignored.
 
-La mise à jour est terminé
+The code is the value of `$gc_codeMaj` (`personnalisation/configperso.inc.php`) if it is defined, otherwise the database password: see [The update code](../mise-a-jour-depuis-version-greater-than-4/index.md#the-update-code).
 
-## 3.3 - Images
+The update is complete.
 
-Vous devrez insérer l'ensemble des images (logo, ressource...) via l'administration.
+## 3.4 - Images
 
-## 3.4 - Sécurité
+Add all the images again (logo, resources…) through the administration.
 
-Pour des raisons de sécurité, veuillez supprimer le dossier `installation` de votre serveur.
+## 3.5 - Security
+
+For security reasons, delete the `installation` folder from the server.

@@ -1,53 +1,69 @@
 ---
-title: "Définitions"
+title: "Definitions"
+sidebar_position: 2
 ---
 
-Voici quelques définitions pour mieux comprendre le lexique de GRR.
+Here are some definitions to help you understand the vocabulary used in GRR.
 
-### Ressource
-Une ressource est un élément qui peut être réservé, par exemple :
-- une salle ;
-- un véhicule ;
-- un équipement ;
-- une personne.
+### Site
+A site groups areas together, for example by geographical location. Sites are only available if multisite mode is enabled (see [Sites](../administration/structure/sites/index.md)).
 
-### Ressource restreinte
-Une ressource restreinte est une ressource dont l'accès est limité.  
-Par défaut, elle n'est pas accessible à tous les utilisateurs et nécessite des droits ou privilèges spécifiques pour pouvoir être consultée ou réservée.
+### Area
+An area is a set of resources. Some GRR screens also call it a "domain".
+It is used to manage different rights and/or specific displays depending on the users.
 
-### Domaine
-Un domaine est un ensemble de ressources.  
-Il permet de gérer des droits différents et/ou des affichages spécifiques selon les utilisateurs.
+### Restricted area
+A restricted area is an area that is not accessible to users by default.
 
-### Domaine restreint
-Un domaine restreint est un domaine qui, par défaut, n'est pas accessible aux utilisateurs.
+### Resource
+A resource is something that can be booked, for example:
+- a room;
+- a vehicle;
+- a piece of equipment;
+- a person.
 
-### Réservation
-Une réservation s'applique à une ou plusieurs ressources sur une période donnée.
+### Restricted resource
+A restricted resource is a resource whose booking is limited.
+Only authorised users (see [Restricted resources](../administration/droits-d-acces/ressources-restreintes/index.md)) can book it.
 
-### Réservation modérée
-Une réservation modérée est une réservation qui nécessite l'approbation d'un gestionnaire avant d'être validée.
+### Booking type
+A booking type (class, meeting, training…) distinguishes bookings by colour in the schedules and in the statistics.
 
-### Propriétaire
-Le propriétaire d'une réservation est la personne qui crée la réservation.
+### Booking
+A booking applies to one resource over a given period. A recurring booking creates a series of bookings. Some GRR screens use the word "reservation".
 
-### Bénéficiaire
-Le bénéficiaire est la personne pour qui la réservation est effectuée.  
-Il peut être identique ou différent du propriétaire.
+### Moderated booking
+A moderated booking is a booking that requires a manager's approval before it is confirmed.
 
-### Login / Identifiant
-Le login (ou identifiant) est un nom unique par utilisateur permettant :
-- la connexion à GRR ;
-- la traçabilité des actions.
+### Booking request
+A booking request is made through the booking request form. It does not appear in the schedule until a manager has approved it.
 
-Il ne peut pas être modifié.
+### Owner
+The owner of a booking is the person who creates it.
 
-### Statut utilisateur
-Le statut utilisateur définit le rôle global de l'utilisateur dans GRR :
-- Visiteur
-- Usager
-- Gestionnaire des utilisateurs
-- Administrateur
+### Beneficiary
+The beneficiary is the person for whom the booking is made.
+They may or may not be the owner.
 
-### Privilèges utilisateur
-En complément de son statut, un utilisateur peut posséder des privilèges spécifiques sur certaines ressources, lui accordant des droits supplémentaires.
+### Login
+The login is a name unique to each user, used for:
+- logging in to GRR;
+- tracing actions.
+
+It cannot be changed.
+
+### User status
+The user status defines the user's overall role in GRR:
+- Visitor
+- User
+- User manager
+- Administrator
+
+### User privileges
+In addition to their status, a user can have privileges on certain sites, areas or resources, which grant them extra rights.
+
+### Group
+A group brings users together. The rights given to a group apply to all its members.
+
+### Token (API)
+A token allows an external application to use the GRR REST API on behalf of a user, with that user's rights.

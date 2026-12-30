@@ -1,113 +1,165 @@
 ---
 title: "Installation"
+sidebar_position: 1
 ---
 
 :::note
-L'installation ne s'applique pas à l'offre MyGRR, l'ensemble de l'installation est comprise dans l'offre
+Installation does not apply to the MyGRR offer: the whole installation is included in the offer.
 :::
 
 
-# 1 - Téléchargement de GRR
+# 1 - Downloading GRR
 
-Pour obtenir la dernière version de GRR, veuillez télécharger l'archive sur GitHub  [https://github.com/JeromeDevome/GRR/releases](https://github.com/JeromeDevome/GRR/releases)
+To get the latest version of GRR, download the archive from GitHub: [https://github.com/JeromeDevome/GRR/releases](https://github.com/JeromeDevome/GRR/releases)
 
 :::warning
-Il est déconseillé d'utiliser les version en "Pre-release" pour un serveur en production
+Using "Pre-release" versions on a production server is not recommended. Do not use the code from the GitHub branches directly either: it may contain developments that are still being tested.
 :::
 
 
-# 2 - Prérequis
+# 2 - Prerequisites
 
-## 2.1 - Serveur
+## 2.1 - Server
 
-GRR, fonction sur un serveur web avec PHP et MySQL. Nous de détaillerons pas l'installation de ces derniers dans la procédure, ce ceux peuvent varier selon le type serveur que vous avez. L'espace disque minimum requis est conseillé à 200Mo pour le code de GRR. Le processeur et la RAM dépendent du type de serveur.
+GRR runs on a web server with PHP and MySQL. We will not detail their installation, which varies depending on the server. Allow at least 200 MB of disk space for the GRR code. Processor and memory requirements depend on the number of users.
 
 
-| Version de GRR       | Service                       | Mini & Max       |
-| :-------------------------- | :---------------------------: | -------------------: |
-| `>= 4.0 && <= 4.2`       | PHP							  | 7.2.5 à 8.1.X    |
-| 								   | SQL               			    | 5.4 à 5.7       	  |
-| `>= 4.3 && <= 4.4`      | PHP							| 7.2.5 à 8.3.2    |
-| 								   | SQL               			    | 5.4 à 8.4       	  |
-| `>= 4.5`                       | PHP							| 8.1.0 à 8.3    |
-| 								   | SQL               			    | 5.4 à 8.4      	  |
+| GRR version          | Service | Min & Max        |
+| :------------------- | :-----: | ---------------: |
+| `>= 4.0 and <= 4.2`  | PHP     | 7.2.5 to 8.1.X   |
+|                      | SQL     | 5.4 to 5.7       |
+| `>= 4.3 and <= 4.4`  | PHP     | 7.2.5 to 8.3.2   |
+|                      | SQL     | 5.4 to 8.4       |
+| `>= 4.5 and <= 4.6`  | PHP     | 8.1.0 to 8.3     |
+|                      | SQL     | 5.4 to 8.4       |
+| `>= 5.0`             | PHP     | 8.3.0 to 8.6     |
+|                      | SQL     | 5.4 to 9.6       |
 
-**Les modules PHP suivant sont obligatoire pour le bon fonctionnement de GRR :**
+**The following PHP modules are required for GRR to work properly:**
+* php-dom (often provided with php-xml)
+* php-fileinfo
 * php-gd
+* php-intl
 * php-mbstring
 * php-mysqli
 * php-mysqlnd
 * php-xml
-* php-intl `(Obligatoire depuis la version GRR 4.1.0)`
+* php-zip
 
-## 2.2 - Poste client
+The installation wizard checks the PHP version and the presence of these modules before starting.
 
-Un navigateur web autorisant les cookies.
+**Web server:** GRR 5 uses the Symfony framework for some of its pages. With Apache, the **`mod_rewrite`** module must be enabled and the `.htaccess` files must be taken into account (`AllowOverride All`). The rewrite rules are provided in the `.htaccess` file at the root of GRR.
+
+**Other web server (Nginx…):** the `.htaccess` file is ignored. Reproduce its rules in the server configuration: the rewriting of pages to `public/index.php` and, above all, the **access restrictions** on internal files and on files attached to bookings (`personnalisation/docresa`).
+
+:::warning
+The `public/` folder must not be used as the document root of the site yet: install GRR in a folder of the web server, as for previous versions.
+:::
+
+## 2.2 - Client computer
+
+A recent web browser that allows cookies and JavaScript.
 
 # 3 - Installation
 
-## 3.1 - Transfert des fichiers
+GRR can also be installed [with Docker](../installation-docker/index.md).
 
-La première étape de l'installation consiste à transférer tous les fichiers de
-l'archive que vous avez téléchargée vers le serveur web/php.
+## 3.1 - Transferring the files
 
-Pour cela, munissez-vous des codes des paramètres de connexion au serveur et
-utilisez un logiciel de transfert de fichiers (FTP). Vous aurez besoin de l'adresse du serveur ftp, de votre login, et de votre  mot de passe (fournis par l'hébergeur si vous utilisez un service extérieur, par l'administrateur système si vous utilisez un serveur au sein de l'établissement).
+The first step is to transfer all the files from the downloaded archive to the web server.
 
-On pourra par exemple créer un répertoire "grr" dans le répertoire
-web du serveur ("htdocs" dans le cas d'Apache).
+To do this, use file transfer software (FTP) with the connection settings provided by your hosting provider or system administrator.
 
-Modification des droits : les droits d'écriture doivent être attribués
-* au répertoire "/personnalisation" 
-* au répertoire "/temp"
+For example, you can create a "grr" directory in the web directory of the server ("htdocs" or "www" in the case of Apache).
 
-## 3.2 - Création des bases
-
-
-Vous avez le choix entre deux types d'installation de la base de données Mysql:
-*  une installation automatisée , `Recommandé`
-*  une installation manuelle, réservée aux experts.
-
-
-### 3.2.1 - Installation automatisée
-
-
-Une fois que les fichiers php sont en place sur le serveur web/php (étape 2),
-lancez un navigateur et connectez-vous au site en tapant l'adresse complète du
-genre : http://www.monsite.fr/grr
-Vous n'avez plus qu'à cliquer sur le lien vous proposant d'installer la base
-et à suivre la procédure en complétant les différents éléments demandés.
-
-
-### 3.2.1 - Installation manuelle
-
-Si vous optez pour cette installation, il est nécessaire d'avoir renseigné le
-fichier "connect.inc.php" ce trouvant dans le dossier "personnalisation" (voir plus haut)
-
-Dans l'archive figure le fichier tables.my.sql (dans le dossier "installation") à exécuter sur le serveur mysql et qui
-contient l'ensemble des tables mysql ainsi que les données minimales pour
-que ça fonctionne.
-
--  Sur le serveur mysql :
-* créez une base mysql (avec phpMyAdmin par exemple) en lui donnant un nom (par
-exemple "grr")
-* créez un utilisateur de cette base,
-
--  Connectez-vous à cette base.
-* Exécuter le  fichier tables.my.sql dans cette base
-(toujours avec phpMyAdmin par exemple)
-
-
-# 4 - L'après
-
-Une fois le système installé, vous pouvez vous connecter à GRR :
--  nom de connexion : `administrateur` et le mot de passe créé lors de l'installation
-
+Write permissions must be granted on:
+* the `personnalisation` directory;
+* the `temp` directory;
+* the `var` directory (Symfony and translation cache).
 
 :::warning
-Il est conseillé de supprimer le dossier installation
+Until the installation is complete, the wizard is open to all visitors. Finish it before making the site accessible from outside.
+:::
+
+## 3.2 - Creating the database
+
+
+You can choose between two types of installation for the MySQL database:
+*  an automated installation, `Recommended`;
+*  a manual installation, for experts only.
+
+
+### 3.2.1 - Automated installation
+
+Once the files are on the server, open a browser at the GRR address, for example http://www.mysite.com/grr, then follow the wizard. Its steps are:
+
+1. **Language**: language of the wizard.
+2. **Prerequisites**: check of the PHP version, PHP modules and write permissions.
+3. **SQL server**: server address, MySQL login and password.
+4. **Database**: choice of an existing database or creation of a new one, and table prefix.
+5. **Your GRR**: name of the organisation, GRR language (other languages can be enabled in the [general settings](../../administration/parametrage-general/index.md)), time zone, email addresses, and creation of your administrator account (password of at least 8 characters).
+6. **Creating the tables**, then **Finished**.
+
+The wizard saves the connection settings in the `personnalisation/connect.inc.php` file. It also generates two keys in it that are specific to each installation:
+* `$appSecret`: the application's secret key, required by the pages served by Symfony;
+* `$gx_cleSecrete`: the encryption key for configuration passwords (SMTP server, LDAP directory).
+
+:::warning
+As soon as `connect.inc.php` is filled in, the wizard is no longer accessible, even if the database is down. To start an installation again, first delete this file from the server.
 :::
 
 :::warning
-Il est fortement conseillé de vérifier régulièrement si des mises à jour GRR sont disponibles et de les appliquer pour des raisons de sécurités.
+Keep the `connect.inc.php` file in your backups and do not change `$gx_cleSecrete`: without it, the encrypted passwords can no longer be read and must be entered again.
+:::
+
+
+### 3.2.2 - Manual installation
+
+If you choose this installation, you must fill in the `connect.inc.php` file of the `personnalisation` folder yourself.
+
+The `tables.my.sql` file (in the `installation` folder) contains all the MySQL tables as well as the minimum data GRR needs to work.
+
+-  On the MySQL server:
+   * create a database (with phpMyAdmin for example), such as "grr";
+   * create a user for this database.
+-  In a copy of the `tables.my.sql` file, replace the following variables (and the `grr_` table prefix if you use another one):
+
+| Variable | Value |
+| :--- | :--- |
+| `VariableInstal01` | Name of the organisation |
+| `VariableInstal02` | Address (URL) of GRR |
+| `VariableInstal03` | Email address of the site manager |
+| `VariableInstal04` | Email address of technical support |
+| `VariableInstal05` | Password of the `ADMINISTRATEUR` account, **hashed** with the PHP function `password_hash()` |
+| `VariableInstal06` | Email address of the `ADMINISTRATEUR` account |
+| `VariableInstal07` | GRR version number |
+| `VariableInstal08` | Default language (for example `en-gb`) |
+
+-  Connect to the database and run this file.
+
+Then add the two keys to `personnalisation/connect.inc.php`, with two **different** random values:
+
+```php
+$appSecret = "random_value_1";
+$gx_cleSecrete = "random_value_2";
+```
+
+Each value can be generated with the command `php -r "echo bin2hex(random_bytes(32));"` (`$gx_cleSecrete` must be at least 32 characters long). An `APP_SECRET` environment variable defined on the server (for example `SetEnv APP_SECRET ...` in the Apache VirtualHost) takes precedence.
+
+
+# 4 - After the installation
+
+Once GRR is installed, log in with the administrator account created during the installation (login `ADMINISTRATEUR` for a manual installation).
+
+Then start with:
+* the [general settings](../../administration/parametrage-general/index.md);
+* the configuration of [email sending](../../administration/notifications/serveurs-de-mails/index.md);
+* the creation of your [areas and resources](../../administration/structure/index.md).
+
+:::warning
+It is recommended to delete the `installation` folder. It is supplied again with each version, for the database update.
+:::
+
+:::warning
+Regularly check whether GRR updates are available and apply them for security reasons.
 :::

@@ -1,0 +1,94 @@
+{
+    "version.label": {
+        "message": "5.0",
+        "description": "The label for version 5.0"
+    },
+    "sidebar.tutorialSidebar.category.Apparence": {
+        "message": "Appearance",
+        "description": "The label for category Apparence in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Authentification": {
+        "message": "Authentication",
+        "description": "The label for category Authentification in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Calendriers": {
+        "message": "Calendars",
+        "description": "The label for category Calendriers in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Droits d'accès": {
+        "message": "Access rights",
+        "description": "The label for category Droits d'accès in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Notifications": {
+        "message": "Notifications",
+        "description": "The label for category Notifications in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Paramétrage général": {
+        "message": "General settings",
+        "description": "The label for category Paramétrage général in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Réservations": {
+        "message": "Reservations",
+        "description": "The label for category Réservations in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Structure": {
+        "message": "Structure",
+        "description": "The label for category Structure in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Système": {
+        "message": "System",
+        "description": "The label for category Système in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Tableau de bord": {
+        "message": "Dashboard",
+        "description": "The label for category Tableau de bord in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Utilisateurs": {
+        "message": "Users",
+        "description": "The label for category Utilisateurs in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Administration": {
+        "message": "Administration",
+        "description": "The label for category Administration in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Définitions": {
+        "message": "Definitions",
+        "description": "The label for category Définitions in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Développement": {
+        "message": "Development",
+        "description": "The label for category Développement in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Accueil": {
+        "message": "Home",
+        "description": "The label for category Accueil in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Installation et mise à jour": {
+        "message": "Installation and update",
+        "description": "The label for category Installation et mise à jour in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Les utilisateurs": {
+        "message": "Users and rights",
+        "description": "The label for category Les utilisateurs in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.category.Utilisation": {
+        "message": "Using GRR",
+        "description": "The label for category Utilisation in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.doc.Définitions": {
+        "message": "Definitions",
+        "description": "The label for the doc item Définitions in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.doc.Accueil": {
+        "message": "Home",
+        "description": "The label for the doc item Accueil in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.doc.Paramétrage général": {
+        "message": "General settings",
+        "description": "The label for the doc item Paramétrage général in sidebar tutorialSidebar"
+    },
+    "sidebar.tutorialSidebar.doc.Tableau de bord": {
+        "message": "Dashboard",
+        "description": "The label for the doc item Tableau de bord in sidebar tutorialSidebar"
+    }
+}

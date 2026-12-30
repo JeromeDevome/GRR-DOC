@@ -1,62 +1,67 @@
 ---
-title: "Statuts & Rôles"
+title: "Statuses & Roles"
+sidebar_position: 2
 ---
 
-Chaque utilisateur possède un statut ( visiteur, usager, gestionnaire d'utilisateur ou Administrateur). En plus de son statut l'utilisateur peut avoir des privilèges supplémentaire (Gestionnaire de ressource, administrateur de domaine...) .
+Each user has a status (visitor, user, user manager or administrator). In addition to their status, the user can have extra privileges (resource manager, area administrator…), granted individually or through a [group](../../administration/utilisateurs/groupes/index.md).
 
-### a) Les administrateurs
+### a) Administrators
 
-L'administrateur a accès à l’ensemble des fonctionnalités de l’application : il gère les ressources, la base de données et les autres utilisateurs. Il peut tout voir, réserver et modifier ou effacer toutes les réservations. Il a accès à l'ensemble des paramètres de configuration de GRR.
+The administrator has access to all the features of the application: they manage the resources, the database and the other users. They can see everything, book, and modify or delete all bookings. They have access to all the GRR configuration settings.
 
-### b) Les administrateurs restreints de sites (versions 1.9.6+)
+### b) Restricted site administrators
 
-Lorsque la fonctionnalité "multi-sites" est activée, il est possible de définir des "sites", qui sont des unités qui regroupent des domaines. Il est alors possible de définir des administrateurs de sites.
-En plus de ses droits normaux, l'administrateur d'un site a la possibilité de gérer entièrement un site : création, suppression, modification d'un domaine ou d'une ressource, ajout et suppression de gestionnaires des réservations, d'administrateur de domaines, gestion des mails automatiques.
+When multisite mode is enabled, it is possible to define "sites", which group areas together, and site administrators.
+In addition to their normal rights, the administrator of a site can fully manage it: creating, deleting and modifying an area or a resource, adding and removing booking managers and area administrators, managing automated emails.
 
-### c) Les administrateurs restreints de domaines
+### c) Restricted area administrators
 
-Un administrateur de domaines est à la base un « usager » (voir plus bas) à qui l'administrateur a donné des droits supplémentaires pour administrer tel ou tel domaine.
+An area administrator is basically a "user" (see below) to whom the administrator has given extra rights to administer one or more areas.
 
-Concernant les domaines dont ils ont la charge, les administrateurs restreints peuvent, pour le(s) domaine(s) qu'ils administrent :
+For the areas they administer, restricted administrators can:
 
-* créer, modifier ou supprimer des ressources,
-* dans le cas d'un domaine à accès restreint, ajouter ou supprimer des utilisateurs autorisés à avoir accès au domaine,
-* gérer la liste des utilisateurs à avertir automatiquement par mail lors des réservations d'une ressources donnée,
-* gérer la liste des gestionnaires pour chaque ressource du domaine (voir plus bas),
-* activer ou désactiver un ou plusieurs types de réservation pour le domaine.
+* create, modify or delete resources;
+* in the case of a restricted area, add or remove users authorised to access it;
+* manage the list of users automatically notified by email when a resource is booked;
+* manage the list of managers of each resource in the area (see below);
+* enable or disable one or more booking types for the area;
+* manage the additional fields of the area.
 
-### d) Les gestionnaires
+### d) Resource managers
 
-Un gestionnaire est à la base un « usager » (voir plus bas) à qui l'administrateur a donné des droits supplémentaires pour gérer telle ou telle ressource.
+A manager is basically a "user" (see below) to whom the administrator has given extra rights to manage one or more resources.
 
-Concernant les ressources dont ils ont la charge, les gestionnaires peuvent :
+For the resources they are in charge of, managers can:
 
-* supprimer ou modifier n'importe quelle réservation,
-* être prévenus par mail de la réservation d'une ressource ou de la modification/suppression de la réservation (voir rubrique plus bas),
-* signaler qu'une réservation est en cours d'utilisation (sur les plannings, un symbole spécifique apparaît alors dans la case de la réservation),
-* rendre temporairement indisponible à la réservation une ressource (pour maintenance par exemple).
+* delete or modify any booking (depending on the setting in _Reservations > Settings_);
+* moderate bookings and approve booking requests;
+* be notified by email when a resource is booked or when a booking is modified/deleted;
+* mark a booking as currently in use (a specific symbol then appears in the booking cell on the schedules);
+* make a resource temporarily unavailable (for maintenance, for example).
 
-### e) Les usagers
+### e) Users
 
-Un usager :
-* peut voir les réservations dans les domaines publics, réserver et modifier ou effacer ses propres réservations,
-* peut être prévenu par mail de la réservation d'une ressource ou de la modification/suppression de la réservation (voir rubrique plus bas),
-* a accès à la consultation de la disponibilité ou indisponibilité des ressources des domaines publics,
-* a accès au détail des réservations,
-* a accès à l'outil "Recherche - Rapports - Statistiques" (selon le paramétrage dans la configuration générale) ,
-* a accès à la gestion de son compte pour modifier ses paramètres personnels (mot de passe, email, affichage par défaut, ...)
+A user:
+* can see bookings in public areas, book, and modify or delete their own bookings;
+* can be notified by email when a resource is booked or when a booking is modified/deleted;
+* can view the availability of the resources in public areas;
+* can view booking details;
+* has access to the "Research - Reports - Statistics" tool (depending on the settings);
+* has access to their account to change their personal settings (password, email, phone numbers, default display…), according to the permissions given by the administrator.
 
-Pour les domaines à accès restreint, seuls les usagers spécifiés par l'administrateur y ont accès. Les usagers autorisés y ont alors les mêmes possibilités que dans les domaines publics.
-Par défaut, un usager (ni même un gestionnaire ou un administrateur restreint de domaines) ne peut effectuer une réservation dans le passé, ni modifier ou supprimer une réservation passée. Seul l'administrateur a cette possibilité. Il est néanmoins possible de permettre, pour une ressource donnée, la réservation dans le passé ainsi que les modifications/suppressions de réservations passées.
+For restricted areas, only the users designated by the administrator have access. They then have the same possibilities as in public areas.
+By default, a user (or even a manager or a restricted area administrator) cannot make a booking in the past, nor modify or delete a past booking. Only the administrator can do so. It is however possible to allow it resource by resource.
 
-### f) Les usagers "gestionnaires d'utilisateurs"
+### f) User managers
 
-Le gestionnaire d'utilisateurs, en plus des possibilités d'un usager normal peut :
-* ajouter des utilisateurs ayant pour statut "usager" ou "visiteur",
-* modifier un utilisateur ayant pour statut "usager" ou "visiteur", (nom, prénom, mot de passe, email, statut, etat),
-* supprimer un utilisateur ayant pour statut "usager" ou "visiteur",
-* importer dans GRR un fichier d'utilisateurs (format CSV)
+In addition to what a user can do, the user manager can:
+* add users with the "user" or "visitor" status;
+* modify a user with the "user" or "visitor" status (last name, first name, password, email, status, state);
+* delete a user with the "user" or "visitor" status;
+* process account creation requests;
+* manage groups;
+* view the connection logs.
 
-### g) Les visiteurs
+### g) Visitors
 
-Un « visiteur » peut voir les réservations dans les domaines publics (et dans les domaines à accès restreints selon la configuration) ainsi que le détail des réservations mais ne peut ni réserver, ni effacer, ni modifier une réservation. Le visiteur n'a pas accès à son compte et ne peut donc pas modifier son mot de passe. Selon le paramétrage dans la configuration générale, le visiteur a ou non accès à l'outil "Recherche - Rapports - Statistiques". 
+A "visitor" can see the bookings in public areas (and in restricted areas depending on the configuration) as well as the booking details, but they cannot book, delete or modify a booking. Depending on the settings, the visitor may or may not have access to their account and to the "Research - Reports - Statistics" tool.

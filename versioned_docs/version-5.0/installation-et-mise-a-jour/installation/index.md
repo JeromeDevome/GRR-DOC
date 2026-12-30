@@ -7,7 +7,6 @@ sidebar_position: 1
 L'installation ne s'applique pas à l'offre MyGRR : l'ensemble de l'installation est compris dans l'offre.
 :::
 
-
 # 1 - Téléchargement de GRR
 
 Pour obtenir la dernière version de GRR, téléchargez l'archive sur GitHub : [https://github.com/JeromeDevome/GRR/releases](https://github.com/JeromeDevome/GRR/releases)
@@ -16,13 +15,11 @@ Pour obtenir la dernière version de GRR, téléchargez l'archive sur GitHub : [
 Il est déconseillé d'utiliser les versions « Pre-release » sur un serveur en production. N'utilisez pas non plus directement le code des branches GitHub : il peut contenir des développements en cours de test.
 :::
 
-
 # 2 - Prérequis
 
 ## 2.1 - Serveur
 
 GRR fonctionne sur un serveur web avec PHP et MySQL. Nous ne détaillerons pas leur installation, qui varie selon le serveur. Prévoyez au moins 200 Mo d'espace disque pour le code de GRR. Le processeur et la mémoire dépendent du nombre d'utilisateurs.
-
 
 | Version de GRR       | Service | Mini & Max       |
 | :------------------- | :-----: | ---------------: |
@@ -50,6 +47,8 @@ L'assistant d'installation vérifie la version de PHP et la présence de ces mod
 
 **Serveur web :** GRR 5 utilise le framework Symfony pour une partie de ses pages. Avec Apache, le module **`mod_rewrite`** doit être activé et les fichiers `.htaccess` doivent être pris en compte (`AllowOverride All`). Les règles de réécriture sont fournies dans le fichier `.htaccess` à la racine de GRR.
 
+**Autre serveur web (Nginx…) :** le fichier `.htaccess` est ignoré. Reproduisez ses règles dans la configuration du serveur : la réécriture des pages vers `public/index.php`, et surtout les **interdictions d'accès** aux fichiers internes et aux fichiers joints aux réservations (`personnalisation/docresa`).
+
 :::warning
 Le dossier `public/` ne doit pas encore être utilisé comme racine (document root) du site : installez GRR dans un dossier du serveur web, comme pour les versions précédentes.
 :::
@@ -57,8 +56,6 @@ Le dossier `public/` ne doit pas encore être utilisé comme racine (document ro
 ## 2.2 - Poste client
 
 Un navigateur web récent autorisant les cookies et JavaScript.
-
-**Autre serveur web (Nginx…) :** le fichier `.htaccess` est ignoré. Reproduisez ses règles dans la configuration du serveur : la réécriture des pages vers `public/index.php`, et surtout les **interdictions d'accès** aux fichiers internes et aux fichiers joints aux réservations (`personnalisation/docresa`).
 
 # 3 - Installation
 
@@ -83,11 +80,9 @@ Tant que l'installation n'est pas terminée, l'assistant est ouvert à tous les 
 
 ## 3.2 - Création de la base
 
-
 Vous avez le choix entre deux types d'installation de la base de données MySQL :
 *  une installation automatisée, `Recommandé` ;
 *  une installation manuelle, réservée aux experts.
-
 
 ### 3.2.1 - Installation automatisée
 
@@ -111,7 +106,6 @@ Dès que `connect.inc.php` est renseigné, l'assistant n'est plus accessible, m�
 :::warning
 Conservez le fichier `connect.inc.php` dans vos sauvegardes et ne modifiez pas `$gx_cleSecrete` : sans elle, les mots de passe chiffrés ne peuvent plus être relus et doivent être ressaisis.
 :::
-
 
 ### 3.2.2 - Installation manuelle
 
@@ -145,7 +139,6 @@ $gx_cleSecrete = "valeur_aléatoire_2";
 ```
 
 Chaque valeur peut être générée avec la commande `php -r "echo bin2hex(random_bytes(32));"` (`$gx_cleSecrete` doit faire au moins 32 caractères). Une variable d'environnement `APP_SECRET` définie sur le serveur (par exemple `SetEnv APP_SECRET ...` dans le VirtualHost Apache) reste prioritaire.
-
 
 # 4 - L'après
 

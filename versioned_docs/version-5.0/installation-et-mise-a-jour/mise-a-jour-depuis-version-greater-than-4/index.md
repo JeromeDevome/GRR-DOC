@@ -109,6 +109,7 @@ Respectez les majuscules et les minuscules. La liste complète des options se tr
 Accédez à votre GRR avec un navigateur : vous êtes redirigé vers la page de mise à jour. Si ce n'est pas le cas, ouvrez l'adresse http://www.monsite.fr/grr/installation/maj.php _(à adapter)_.
 
 Saisissez le **code de mise à jour**, lancez la mise à jour et vérifiez le résultat. Les erreurs non critiques peuvent être ignorées.
+
 La mise à jour est terminée.
 
 ### Le code de mise à jour
